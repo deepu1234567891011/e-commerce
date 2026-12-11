@@ -1,0 +1,58 @@
+import { useEffect, useState, useRef } from 'react';
+import './App.css'
+
+function MensFashion({ addToCart }){
+  const[product,setProduct]=useState([]);
+  const[search,setSearch]=useState("");
+  const inputRef = useRef(null);
+  
+  useEffect(()=>{
+    if(inputRef.current) inputRef.current.focus();
+
+    Promise.all([
+      fetch("https://dummyjson.com/products/search?q=jeans")
+      .then(res=>res.json()),
+      fetch("https://dummyjson.com/products/category/mens-shirts")
+      .then(res=>res.json()),
+      fetch("https://dummyjson.com/products/category/mens-shoes")
+      .then(res=>res.json())
+    ])
+    .then(([jeansData, shirtsData, shoesData])=>{
+      const allProducts = [...jeansData.products, ...shirtsData.products, ...shoesData.products];
+      setProduct(allProducts);
+    })
+  },[])
+
+  const filteredProducts = product.filter((item) =>
+    item.title.toLowerCase().includes(search.toLowerCase())
+  );
+  
+  return(
+    <div>
+      <h2 className="mens-title">Men's Fashion - Jeans, Shirts & Shoes</h2>
+      <div className="search-box">
+        <input 
+          ref={inputRef} 
+          type="text" 
+          placeholder="Search mens fashion..."
+          value={search}
+          onChange={(e)=> setSearch(e.target.value)} 
+          className="search-input"
+        />
+      </div>
+      <div className="mens-container">
+        {filteredProducts.map((item) => (
+          <div className="mens-card" key={item.id}>
+            <img className="mens-img" src={item.thumbnail || item.images[0]} alt={item.title} />
+            <h3 className="mens-name">{item.title}</h3>
+            <p className="mens-price">₹{item.price}</p>
+            <button className="mens-btn" onClick={() => 
+                addToCart(item)}>Add to Cart 🛒</button>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default MensFashion;
