@@ -159,8 +159,8 @@ Current order total.
 
 ## 9. Live Demo
 
-Live Link : Paste your live link here after deployment
-
+Live Link : 
+(https://e-commerce-deepu-970d.vercel.app/)
 For Vercel deployment, push the code to GitHub, login to Vercel with GitHub, import the repository and click Deploy. After deployment, copy the live link and paste it here.
 
 ## 10. Author
